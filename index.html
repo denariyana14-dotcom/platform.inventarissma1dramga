@@ -9,13 +9,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Icon Library -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         body {
             font-family: 'Poppins', sans-serif;
             background-color: #f0f4f8; /* Latar belakang biru muda yang lembut */
         }
         /* Style untuk transisi dan elemen kustom */
-        #notification, #login-screen, #app-screen, #addItemModal {
+        #notification, #login-screen, #app-screen, .modal {
             transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
         }
         .modal-overlay {
@@ -44,6 +46,39 @@
             background-color: #eef2ff;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23c7d2fe' fill-opacity='0.4'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3Cpath d='M6 5V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h-1v-9h-9v9h-1v-9h-9v9h-1v-9h-9v9h-1v-9h-9v9h-1v-9h-9v9h-1v-9h-9v9h-1v-9h-9v9H0v-1h4v-9H0v-1h4v-9H0v-1h4v-9H0v-1h4v-9H0v-1h4v-9H0v-1h4v-9H0v-1h4v-9H0v-1h4V0h1v4h9V0h1v4h9V0h1v4h9V0h1v4h9V0h1v4h9V0h1v4h9V0h1v4h9V0h1v4h5v1h-5v9h5v1h-5v9h5v1h-5v9h5v1h-5v9h5v1h-5v9h5v1h-5v9h5v1h-5v9h5v1h-5v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
         }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #report-screen, #report-screen * {
+                visibility: visible;
+            }
+            #report-screen {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+        
+        /* Animasi Tombol */
+        .btn-animated {
+            transition: all 0.3s ease;
+        }
+        .btn-animated:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        /* Hover Tabel */
+        #inventoryTableBody tr:hover {
+            background-color: #f9fafb; /* bg-gray-50 */
+        }
+
     </style>
 </head>
 <body>
@@ -60,27 +95,64 @@
 
         <div class="max-w-md w-full form-container">
             <!-- Form Login Siswa -->
-            <div id="student-login">
-                <h2 class="text-2xl font-semibold mb-6 text-center text-gray-700">Login sebagai Siswa</h2>
+            <div id="student-login-form" class="">
+                <h2 class="text-2xl font-semibold mb-6 text-center text-gray-700">Login Siswa (User ID)</h2>
                 <form id="studentLoginForm">
                     <div class="space-y-4">
                         <div class="relative">
-                             <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                            <input type="text" id="studentName" class="pl-12 w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required placeholder="Masukkan Nama Lengkap Anda">
+                             <i class="fas fa-at absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="studentLoginUserID" class="pl-12 w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required placeholder="Masukkan User ID Anda">
                         </div>
-                        <button type="submit" class="w-full text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 btn-primary flex items-center justify-center gap-2">
+                        <div class="relative">
+                             <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input type="password" id="studentLoginPassword" class="pl-12 w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required placeholder="Masukkan Password">
+                        </div>
+                        <button type="submit" class="w-full text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 btn-primary btn-animated flex items-center justify-center gap-2">
                             <i class="fas fa-sign-in-alt"></i>
                             <span>Masuk</span>
                         </button>
                     </div>
                 </form>
                 <div class="text-center mt-6">
-                    <button id="showAdminLoginBtn" class="text-sm text-indigo-600 hover:underline font-medium">Masuk sebagai Admin?</button>
+                    <button id="showStudentSignUpBtn" class="text-sm text-indigo-600 hover:underline font-medium">Belum punya akun? Daftar di sini</button>
+                    <button id="showAdminLoginBtn" class="text-sm text-gray-500 hover:text-gray-700 font-medium ml-4">Masuk sebagai Admin</button>
+                </div>
+            </div>
+
+            <!-- Form Daftar Siswa (tersembunyi) -->
+            <div id="student-signup-form" class="hidden">
+                <h2 class="text-2xl font-semibold mb-6 text-center text-gray-700">Daftar Akun (User ID)</h2>
+                <form id="studentSignUpForm">
+                    <div class="space-y-4">
+                        <div class="relative">
+                             <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="studentName" class="pl-12 w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required placeholder="Nama Lengkap Anda">
+                        </div>
+                        <div class="relative">
+                             <i class="fas fa-chalkboard-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="studentClass" class="pl-12 w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required placeholder="Kelas Anda (Contoh: XII E)">
+                        </div>
+                        <div class="relative">
+                             <i class="fas fa-at absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="studentSignUpUserID" class="pl-12 w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required placeholder="Buat User ID (cth: denariyana12e)">
+                        </div>
+                        <div class="relative">
+                             <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input type="password" id="studentSignUpPassword" class="pl-12 w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required placeholder="Buat Password">
+                        </div>
+                        <button type="submit" class="w-full text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 btn-primary btn-animated flex items-center justify-center gap-2">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Daftar</span>
+                        </button>
+                    </div>
+                </form>
+                <div class="text-center mt-6">
+                    <button id="showStudentLoginBtn" class="text-sm text-indigo-600 hover:underline font-medium">Sudah punya akun? Masuk</button>
                 </div>
             </div>
             
             <!-- Form Login Admin (tersembunyi) -->
-            <div id="admin-login" class="hidden">
+            <div id="admin-login-form" class="hidden">
                  <h2 class="text-2xl font-semibold mb-6 text-center text-gray-700">Login sebagai Admin</h2>
                 <form id="adminLoginForm">
                     <div class="space-y-4">
@@ -92,14 +164,14 @@
                             <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
                             <input type="password" id="adminPass" class="pl-12 w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Masukkan Password">
                         </div>
-                        <button type="submit" class="w-full text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 btn-secondary flex items-center justify-center gap-2">
+                        <button type="submit" class="w-full text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 btn-secondary btn-animated flex items-center justify-center gap-2">
                             <i class="fas fa-sign-in-alt"></i>
                             <span>Masuk</span>
                         </button>
                     </div>
                 </form>
                  <div class="text-center mt-6">
-                    <button id="showStudentLoginBtn" class="text-sm text-indigo-600 hover:underline font-medium">Bukan Admin?</button>
+                    <button id="showStudentLoginBtn_fromAdmin" class="text-sm text-indigo-600 hover:underline font-medium">Bukan Admin?</button>
                 </div>
             </div>
         </div>
@@ -115,7 +187,7 @@
                      <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Dashboard Inventaris</h1>
                      <p id="welcomeMessage" class="text-md text-gray-600 mt-1"></p>
                 </div>
-                <button id="logoutButton" class="mt-4 sm:mt-0 flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300">
+                <button id="logoutButton" class="mt-4 sm:mt-0 flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 btn-animated">
                     <i class="fas fa-sign-out-alt"></i>
                     <span>Keluar</span>
                 </button>
@@ -124,13 +196,25 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Kolom Kiri -->
                 <div class="lg:col-span-1 space-y-8">
+                    <!-- Panel Barang Pinjaman Siswa -->
+                    <div id="my-loans-wrapper" class="hidden bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-2xl font-semibold mb-4 border-b pb-3 flex items-center gap-3 text-gray-700"><i class="fas fa-box-open text-sky-500"></i>Barang Pinjaman Saya</h2>
+                        <div id="myLoansList" class="space-y-4 pt-2">
+                           <!-- Daftar pinjaman siswa akan dirender di sini -->
+                        </div>
+                    </div>
+                    
                     <!-- Form Peminjaman -->
-                    <div id="loan-form-wrapper" class="bg-white p-6 rounded-xl shadow-lg">
-                        <h2 class="text-2xl font-semibold mb-4 border-b pb-3 flex items-center gap-3 text-gray-700"><i class="fas fa-edit text-indigo-500"></i>Formulir Peminjaman</h2>
+                    <div id="loan-form-wrapper" class="hidden bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-2xl font-semibold mb-4 border-b pb-3 flex items-center gap-3 text-gray-700"><i class="fas fa-edit text-indigo-500"></i>Ajukan Peminjaman</h2>
                         <form id="loanForm" class="space-y-4 pt-2">
                             <div>
                                 <label for="borrowerName" class="block text-sm font-medium text-gray-700">Nama Peminjam</label>
                                 <input type="text" id="borrowerName" name="borrowerName" class="mt-1 block w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none sm:text-sm" required>
+                            </div>
+                             <div>
+                                <label for="borrowerClass" class="block text-sm font-medium text-gray-700">Kelas</label>
+                                <input type="text" id="borrowerClass" name="borrowerClass" class="mt-1 block w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none sm:text-sm" required>
                             </div>
                             <div>
                                 <label for="itemSelect" class="block text-sm font-medium text-gray-700">Pilih Barang</label>
@@ -140,7 +224,7 @@
                                 <label for="loanDate" class="block text-sm font-medium text-gray-700">Tanggal Pinjam</label>
                                 <input type="date" id="loanDate" name="loanDate" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" required>
                             </div>
-                            <button type="submit" class="w-full btn-primary text-white font-bold py-2.5 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 flex items-center justify-center gap-2">
+                            <button type="submit" class="w-full btn-primary text-white font-bold py-2.5 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 btn-animated flex items-center justify-center gap-2">
                                 <i class="fas fa-paper-plane"></i>
                                 <span>Ajukan Pinjaman</span>
                             </button>
@@ -149,16 +233,32 @@
                     <!-- Kontrol Admin -->
                     <div id="admin-controls" class="hidden bg-white p-6 rounded-xl shadow-lg">
                         <h2 class="text-2xl font-semibold mb-4 border-b pb-3 flex items-center gap-3 text-gray-700"><i class="fas fa-cogs text-emerald-500"></i>Panel Admin</h2>
-                        <button id="showAddItemModalBtn" class="w-full btn-secondary text-white font-bold py-2.5 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 flex items-center justify-center gap-2 mt-2">
-                             <i class="fas fa-plus-circle"></i>
-                             <span>Tambah Barang Baru</span>
-                        </button>
+                        <div class="space-y-3 pt-2">
+                             <button id="showAddItemModalBtn" class="w-full btn-secondary text-white font-bold py-2.5 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 btn-animated flex items-center justify-center gap-2">
+                                 <i class="fas fa-plus-circle"></i>
+                                 <span>Tambah Barang Baru</span>
+                            </button>
+                             <button id="generateReportBtn" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2.5 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 btn-animated flex items-center justify-center gap-2">
+                                 <i class="fas fa-file-alt"></i>
+                                 <span>Buat Laporan Kerusakan</span>
+                            </button>
+                            <div class="pt-4 border-t mt-4">
+                                <h3 class="text-lg font-semibold text-gray-700 mb-2 flex items-center gap-2"><i class="fas fa-history text-gray-500"></i>Riwayat Peminjam</h3>
+                                <label for="studentHistorySelect" class="text-sm font-medium text-gray-600">Pilih Siswa:</label>
+                                <select id="studentHistorySelect" class="w-full text-sm border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 mt-1">
+                                    <option value="">Memuat daftar siswa...</option>
+                                </select>
+                                <button id="showHistoryBtn" class="w-full mt-2 bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 text-sm btn-animated">
+                                    <i class="fas fa-search"></i> Lihat Riwayat
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Kolom Kanan: Daftar Inventaris -->
                 <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg">
-                    <h2 class="text-2xl font-semibold mb-4 border-b pb-3 flex items-center gap-3 text-gray-700"><i class="fas fa-clipboard-list text-gray-500"></i>Daftar Inventaris</h2>
+                    <h2 class="text-2xl font-semibold mb-4 border-b pb-3 flex items-center gap-3 text-gray-700"><i class="fas fa-clipboard-list text-gray-500"></i>Daftar Semua Barang</h2>
                     <div class="overflow-x-auto mt-2">
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead id="inventoryTableHead" class="bg-gray-50">
@@ -172,12 +272,52 @@
         </div>
     </div>
     
+    <!-- ===== LAYAR LAPORAN (tersembunyi) ===== -->
+    <div id="report-screen" class="hidden opacity-0 bg-white p-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-2xl font-bold">LAPORAN KERUSAKAN BARANG INVENTARIS</h1>
+                <h2 class="text-lg">SMA NEGERI 1 DRAMAGA</h2>
+                <p id="reportDate" class="text-sm"></p>
+            </div>
+            
+            <div id="reportContent">
+                <!-- Konten laporan akan dirender di sini -->
+            </div>
+
+            <div class="mt-20 text-sm">
+                <div class="flex justify-between">
+                    <div class="text-center">
+                        <p>Mengetahui,</p>
+                        <p class="font-semibold">Kepala Sekolah</p>
+                        <br><br><br>
+                        <p>(_________________________)</p>
+                    </div>
+                    <div class="text-center">
+                        <p>Dramaga, <span id="reportDateSignature"></span></p>
+                        <p class="font-semibold">Operator Sekolah</p>
+                        <br><br><br>
+                        <p>(_________________________)</p>
+                    </div>
+                </div>
+            </div>
+             <div class="mt-12 text-center space-x-4 no-print">
+                <button id="backToDashboardBtn" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg btn-animated">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </button>
+                <button id="printReportBtn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-lg btn-animated">
+                    <i class="fas fa-print"></i> Cetak Laporan
+                </button>
+            </div>
+        </div>
+    </div>
+    
     <!-- ===== MODAL TAMBAH BARANG (tersembunyi) ===== -->
-    <div id="addItemModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-overlay">
+    <div id="addItemModal" class="hidden modal fixed inset-0 z-50 flex items-center justify-center modal-overlay">
         <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md m-4 transform transition-all -translate-y-10 opacity-0">
              <div class="flex justify-between items-center border-b pb-3 mb-4">
-                 <h2 class="text-2xl font-semibold text-gray-700">Tambah Barang Baru</h2>
-                 <button id="closeModalBtn" class="text-2xl text-gray-500 hover:text-gray-800">&times;</button>
+                 <h2 class="text-2xl font-semibold text-gray-700 flex items-center gap-2"><i class="fas fa-plus-circle text-green-500"></i>Tambah Barang Baru</h2>
+                 <button class="close-modal-btn text-2xl text-gray-500 hover:text-gray-800">&times;</button>
              </div>
              <form id="addItemForm" class="space-y-4 pt-2">
                  <div>
@@ -189,54 +329,127 @@
                     <input type="text" id="newItemDesc" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md" required placeholder="Contoh: Anker Nebula Capsule">
                 </div>
                 <div class="flex justify-end gap-4 pt-4">
-                    <button type="button" id="cancelAddItemBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg">Batal</button>
-                    <button type="submit" class="btn-secondary text-white font-bold py-2 px-4 rounded-lg">Simpan</button>
+                    <button type="button" class="cancel-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg btn-animated">Batal</button>
+                    <button type="submit" class="btn-secondary text-white font-bold py-2 px-4 rounded-lg btn-animated">Simpan</button>
                 </div>
              </form>
         </div>
     </div>
+    
+    <!-- ===== MODAL LAPORAN KERUSAKAN (tersembunyi) ===== -->
+    <div id="damageReportModal" class="hidden modal fixed inset-0 z-50 flex items-center justify-center modal-overlay">
+        <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md m-4 transform transition-all -translate-y-10 opacity-0">
+             <div class="flex justify-between items-center border-b pb-3 mb-4">
+                 <h2 class="text-2xl font-semibold text-gray-700 flex items-center gap-2"><i class="fas fa-exclamation-triangle text-red-500"></i>Laporkan Kerusakan</h2>
+                 <button class="close-modal-btn text-2xl text-gray-500 hover:text-gray-800">&times;</button>
+             </div>
+             <form id="damageReportForm" class="space-y-4 pt-2">
+                 <input type="hidden" id="damagedItemId">
+                 <div>
+                    <label for="damageDescription" class="block text-sm font-medium text-gray-700">Jelaskan Kerusakan</label>
+                    <textarea id="damageDescription" rows="4" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md" required placeholder="Contoh: Lensa proyektor buram dan tidak bisa fokus..."></textarea>
+                </div>
+                <div class="flex justify-end gap-4 pt-4">
+                    <button type="button" class="cancel-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg btn-animated">Batal</button>
+                    <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg btn-animated">Kirim Laporan</button>
+                </div>
+             </form>
+        </div>
+    </div>
+    
+    <!-- ===== MODAL KONFIRMASI HAPUS (BARU) ===== -->
+    <div id="deleteConfirmModal" class="hidden modal fixed inset-0 z-50 flex items-center justify-center modal-overlay">
+        <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md m-4 transform transition-all -translate-y-10 opacity-0">
+             <div class="flex justify-between items-center border-b pb-3 mb-4">
+                 <h2 class="text-2xl font-semibold text-gray-700 flex items-center gap-2"><i class="fas fa-trash text-red-500"></i>Konfirmasi Hapus</h2>
+                 <button class="close-modal-btn text-2xl text-gray-500 hover:text-gray-800">&times;</button>
+             </div>
+             <form id="deleteConfirmForm">
+                 <input type="hidden" id="deleteConfirmItemId">
+                 <p>Apakah Anda yakin ingin menghapus barang <strong id="deleteItemName" class="text-red-600"></strong>?</p>
+                 <p class="text-sm text-gray-600 mt-2">Tindakan ini akan menyembunyikan barang dari daftar, tapi riwayat peminjamannya akan tetap tersimpan.</p>
+                 
+                <div class="flex justify-end gap-4 pt-4 mt-4">
+                    <button type="button" class="cancel-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg btn-animated">Batal</button>
+                    <button type="submit" id="confirmDeleteBtn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg btn-animated">Ya, Hapus</button>
+                </div>
+             </form>
+        </div>
+    </div>
+    
+    <!-- ===== MODAL RIWAYAT SISWA (tersembunyi) ===== -->
+    <div id="historyModal" class="hidden modal fixed inset-0 z-50 flex items-center justify-center modal-overlay">
+        <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-2xl m-4 transform transition-all -translate-y-10 opacity-0">
+             <div class="flex justify-between items-center border-b pb-3 mb-4">
+                 <h2 id="historyModalTitle" class="text-2xl font-semibold text-gray-700">Riwayat Peminjaman</h2>
+                 <button class="close-modal-btn text-2xl text-gray-500 hover:text-gray-800">&times;</button>
+             </div>
+             <div id="historyModalContent" class="space-y-4 pt-2 max-h-96 overflow-y-auto">
+                <!-- Konten riwayat akan di-load di sini -->
+             </div>
+             <div class="flex justify-end gap-4 pt-4 mt-4 border-t">
+                <button type="button" class="cancel-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg btn-animated">Tutup</button>
+             </div>
+        </div>
+    </div>
+
 
     <!-- Elemen Notifikasi -->
-    <div id="notification" class="fixed top-5 right-5 text-white py-3 px-5 rounded-lg shadow-lg opacity-0 transform -translate-y-10 flex items-center gap-3">
+    <div id="notification" class="fixed top-5 right-5 text-white py-3 px-5 rounded-lg shadow-lg opacity-0 transform -translate-y-10 flex items-center gap-3 z-50">
         <i id="notification-icon" class="fas"></i>
         <p id="notification-message"></p>
     </div>
 
     <script>
         // === Data & State Aplikasi ===
-        let currentUser = null; // {name: '...', role: '...'}
-        let inventory = [
-            { id: 1, name: 'Proyektor LCD', description: 'Epson EB-S41, 3300 Lumens', status: 'Tersedia', borrower: null, loanDate: null, returnDate: null },
-            { id: 2, name: 'Laptop A', description: 'Dell Latitude, Core i5, 8GB RAM', status: 'Tersedia', borrower: null, loanDate: null, returnDate: null },
-            { id: 3, name: 'Kamera DSLR', description: 'Canon EOS 1500D Kit', status: 'Dipinjam', borrower: 'Siti Aminah', loanDate: '2025-09-28', returnDate: '2025-10-05' },
-            { id: 4, name: 'Speaker Aktif', description: 'Polytron PAS 8EF22', status: 'Tersedia', borrower: null, loanDate: null, returnDate: null },
-            { id: 5, name: 'Papan Tulis Digital', description: 'IQBoard 82 inch', status: 'Tersedia', borrower: null, loanDate: null, returnDate: null },
-            { id: 6, name: 'Mikrofon Wireless', description: 'Shure BLX24/PG58', status: 'Tersedia', borrower: null, loanDate: null, returnDate: null },
-            { id: 7, name: 'Laptop B', description: 'Lenovo ThinkPad, Core i7, 16GB RAM', status: 'Dipinjam', borrower: 'Andi Wijaya', loanDate: '2025-09-27', returnDate: '2025-10-04' },
-        ];
+        let currentUser = null; // {id: '...', email: '...', name: '...', class: '...', role: '...'}
+        let inventory = []; // Data akan diambil dari Supabase
+        let studentProfiles = []; // Daftar semua siswa untuk admin
+
+        // === PENGATURAN SUPABASE - GANTI DENGAN KREDENSIAL ANDA! ===
+        const SUPABASE_URL = 'https://qcsbcdqhwzujzremhoqr.supabase.co'; // <-- Ganti dengan URL Supabase Anda
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFjc2JjZHFod3p1anpyZW1ob3FyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI4MjI4MDIsImV4cCI6MjA3ODM5ODgwMn0.8A832mKT-UKBk1RimbFvGJ9T4BHsxzBlYqYimrx60Mg'; // <-- Ganti dengan Kunci Anon (public) Anda
+
+        let supabaseClient; // Dideklarasikan di sini, diinisialisasi nanti
 
         // === Selektor DOM ===
         const loginScreen = document.getElementById('login-screen');
         const appScreen = document.getElementById('app-screen');
-        const studentLoginForm = document.getElementById('studentLoginForm');
-        const adminLoginForm = document.getElementById('adminLoginForm');
+        const reportScreen = document.getElementById('report-screen');
+        
+        const studentLoginForm = document.getElementById('student-login-form');
+        const studentSignUpForm = document.getElementById('student-signup-form');
+        const adminLoginForm = document.getElementById('admin-login-form');
+        
+        const studentLoginUserID = document.getElementById('studentLoginUserID'); // Diperbarui
+        const studentLoginPassword = document.getElementById('studentLoginPassword');
+        
         const studentNameInput = document.getElementById('studentName');
+        const studentClassInput = document.getElementById('studentClass');
+        const studentSignUpUserID = document.getElementById('studentSignUpUserID'); // Diperbarui
+        const studentSignUpPassword = document.getElementById('studentSignUpPassword');
+
         const adminUserInput = document.getElementById('adminUser');
         const adminPassInput = document.getElementById('adminPass');
+        
         const showAdminLoginBtn = document.getElementById('showAdminLoginBtn');
+        const showStudentSignUpBtn = document.getElementById('showStudentSignUpBtn');
         const showStudentLoginBtn = document.getElementById('showStudentLoginBtn');
-        const studentLoginDiv = document.getElementById('student-login');
-        const adminLoginDiv = document.getElementById('admin-login');
+        const showStudentLoginBtn_fromAdmin = document.getElementById('showStudentLoginBtn_fromAdmin');
+        
         const logoutButton = document.getElementById('logoutButton');
         const welcomeMessage = document.getElementById('welcomeMessage');
         const adminControls = document.getElementById('admin-controls');
         const loanFormWrapper = document.getElementById('loan-form-wrapper');
+        const myLoansWrapper = document.getElementById('my-loans-wrapper');
+        const myLoansList = document.getElementById('myLoansList');
         
         const tableHead = document.getElementById('inventoryTableHead');
         const tableBody = document.getElementById('inventoryTableBody');
         const itemSelect = document.getElementById('itemSelect');
         const loanForm = document.getElementById('loanForm');
         const borrowerNameInput = document.getElementById('borrowerName');
+        const borrowerClassInput = document.getElementById('borrowerClass');
         const loanDateInput = document.getElementById('loanDate');
         
         const notification = document.getElementById('notification');
@@ -244,20 +457,161 @@
         const notificationIcon = document.getElementById('notification-icon');
         
         const addItemModal = document.getElementById('addItemModal');
-        const addItemModalContent = addItemModal.querySelector('div');
         const showAddItemModalBtn = document.getElementById('showAddItemModalBtn');
-        const closeModalBtn = document.getElementById('closeModalBtn');
-        const cancelAddItemBtn = document.getElementById('cancelAddItemBtn');
         const addItemForm = document.getElementById('addItemForm');
+        
+        const damageReportModal = document.getElementById('damageReportModal');
+        const damageReportForm = document.getElementById('damageReportForm');
+        const damagedItemIdInput = document.getElementById('damagedItemId');
+        const damageDescriptionInput = document.getElementById('damageDescription');
+        
+        const deleteConfirmModal = document.getElementById('deleteConfirmModal');
+        const deleteConfirmForm = document.getElementById('deleteConfirmForm');
+        const deleteConfirmItemId = document.getElementById('deleteConfirmItemId');
+        const deleteItemName = document.getElementById('deleteItemName');
+        
+        const historyModal = document.getElementById('historyModal');
+        const historyModalTitle = document.getElementById('historyModalTitle');
+        const historyModalContent = document.getElementById('historyModalContent');
+        const studentHistorySelect = document.getElementById('studentHistorySelect');
+        const showHistoryBtn = document.getElementById('showHistoryBtn');
 
+        const generateReportBtn = document.getElementById('generateReportBtn');
+        const backToDashboardBtn = document.getElementById('backToDashboardBtn');
+        const printReportBtn = document.getElementById('printReportBtn');
+        const reportDateEl = document.getElementById('reportDate');
+        const reportDateSignatureEl = document.getElementById('reportDateSignature');
+        const reportContentEl = document.getElementById('reportContent');
+
+        // === Fungsi Navigasi Halaman Login ===
+        function showForm(formToShow) {
+            studentLoginForm.classList.add('hidden');
+            studentSignUpForm.classList.add('hidden');
+            adminLoginForm.classList.add('hidden');
+            formToShow.classList.remove('hidden');
+        }
+        
+        showAdminLoginBtn.addEventListener('click', () => showForm(adminLoginForm));
+        showStudentSignUpBtn.addEventListener('click', () => showForm(studentSignUpForm));
+        showStudentLoginBtn.addEventListener('click', () => showForm(studentLoginForm));
+        showStudentLoginBtn_fromAdmin.addEventListener('click', () => showForm(studentLoginForm));
+
+        // === Fungsi Pengambilan Data Awal ===
+        async function fetchInventory() {
+            if (!supabaseClient) return;
+            try {
+                // AMBIL HANYA BARANG YANG TIDAK DIARSIPKAN
+                const { data, error } = await supabaseClient
+                    .from('inventory')
+                    .select('*')
+                    .eq('is_archived', false) // <-- Perubahan Kunci
+                    .order('id', { ascending: true });
+                    
+                if (error) throw error;
+                inventory = data;
+            } catch (error) {
+                console.error('Error fetching inventory:', error);
+                showNotification('Gagal memuat data dari database.', false);
+                inventory = [];
+            }
+        }
+        
+        async function fetchStudentProfiles() {
+            if (!supabaseClient || currentUser.role !== 'admin') return;
+            try {
+                const { data, error } = await supabaseClient.from('profiles').select('id, full_name, class').order('full_name');
+                if (error) throw error;
+                studentProfiles = data;
+                studentHistorySelect.innerHTML = '<option value="">Pilih Siswa...</option>';
+                studentProfiles.forEach(profile => {
+                    studentHistorySelect.innerHTML += `<option value="${profile.id}">${profile.full_name} (${profile.class})</option>`;
+                });
+            } catch (error) {
+                 console.error('Error fetching profiles:', error);
+            }
+        }
 
         // === Fungsi Login & Logout ===
-        function handleStudentLogin(e) {
+        
+        async function handleStudentSignUp(e) {
             e.preventDefault();
-            const name = studentNameInput.value.trim();
-            if (name) {
-                currentUser = { name: name, role: 'siswa' };
-                showApp();
+            const fullName = studentNameInput.value.trim();
+            const studentClass = studentClassInput.value.trim();
+            const userID = studentSignUpUserID.value.trim().toLowerCase().replace(/\s+/g, ''); // Bersihkan User ID
+            const password = studentSignUpPassword.value.trim();
+
+            if (!fullName || !studentClass || !userID || !password) {
+                showNotification('Semua kolom wajib diisi!', false);
+                return;
+            }
+            if (userID.length < 5) {
+                showNotification('User ID minimal 5 karakter!', false);
+                return;
+            }
+            
+            // Membuat email "dummy" dari User ID
+            const email = userID + '@smanida.id';
+
+            try {
+                // 1. Buat akun di Supabase Auth
+                const { data: authData, error: authError } = await supabaseClient.auth.signUp({
+                    email: email,
+                    password: password,
+                });
+
+                if (authError) throw authError; // Lempar galat auth
+
+                if (authData.user) {
+                    // 2. Buat profil di tabel 'profiles'
+                    const { error: profileError } = await supabaseClient.from('profiles').insert({
+                        id: authData.user.id,
+                        full_name: fullName,
+                        class: studentClass
+                    });
+
+                    if (profileError) throw profileError; // Lempar galat profil
+
+                    showNotification('Pendaftaran berhasil! Silakan login dengan User ID Anda.', true);
+                    showForm(studentLoginForm);
+                    // Pendaftaran berhasil, tapi user sudah login. Kita logout paksa
+                    // agar mereka bisa login manual, yang akan memicu onAuthStateChange
+                    // *setelah* profil ini dijamin ada.
+                    await supabaseClient.auth.signOut(); 
+                }
+            } catch (error) {
+                if (error instanceof TypeError && error.message.includes('Failed to fetch')) {
+                    showNotification('Gagal mendaftar: Tidak dapat terhubung ke database. Periksa URL Supabase Anda.', false);
+                } else {
+                    showNotification(`Gagal mendaftar: ${error.message}`, false);
+                }
+                console.error("Error saat signUp:", error);
+            }
+        }
+
+        async function handleStudentLogin(e) {
+            e.preventDefault();
+            const userID = studentLoginUserID.value.trim().toLowerCase(); // Diperbarui
+            const password = studentLoginPassword.value.trim();
+            
+            // Membuat email "dummy" dari User ID untuk login
+            const email = userID + '@smanida.id';
+            
+            try {
+                const { data, error } = await supabaseClient.auth.signInWithPassword({
+                    email: email,
+                    password: password,
+                });
+
+                if (error) throw error;
+                // `onAuthStateChange` akan menangani sisanya
+                // showNotification('Login berhasil!', true); // NOTIFIKASI DIPINDAH ke onAuthStateChange
+            } catch (error) {
+                if (error instanceof TypeError && error.message.includes('Failed to fetch')) {
+                    showNotification('Gagal login: Tidak dapat terhubung ke database. Periksa URL Supabase Anda.', false);
+                } else {
+                    showNotification(`Login gagal: User ID atau Password salah.`, false);
+                }
+                console.error("Error saat signIn:", error);
             }
         }
         
@@ -265,154 +619,531 @@
             e.preventDefault();
             const user = adminUserInput.value.trim();
             const pass = adminPassInput.value.trim();
-            if (user === 'adminsekolah.sma1dramaga' && pass === '051908') {
-                currentUser = { name: 'Admin Sekolah', role: 'admin' };
+            // PERUBAHAN: Password diubah ke den1908
+            if (user === 'adminsekolah.sma1dramaga' && pass === 'den1908') {
+                currentUser = { id: 'admin', name: 'Admin Sekolah', role: 'admin' };
                 showApp();
             } else {
                 showNotification('Username atau password Admin salah!', false);
             }
         }
 
-        function handleLogout() {
+        async function handleLogout() {
+            if (currentUser.role === 'siswa') {
+                const { error } = await supabaseClient.auth.signOut();
+                if (error) {
+                    showNotification('Gagal keluar', false);
+                    return;
+                }
+            }
             currentUser = null;
             loginScreen.classList.remove('hidden');
             appScreen.classList.add('opacity-0');
+            reportScreen.classList.add('hidden');
             setTimeout(() => {
                 appScreen.classList.add('hidden');
                 loginScreen.classList.remove('opacity-0');
                 adminControls.classList.add('hidden');
+                showForm(studentLoginForm);
             }, 300);
         }
         
-        function showApp() {
+        async function showApp() {
             welcomeMessage.textContent = `Selamat datang, ${currentUser.name}!`;
-            borrowerNameInput.value = currentUser.name;
             
             if (currentUser.role === 'admin') {
                 adminControls.classList.remove('hidden');
                 loanFormWrapper.classList.add('hidden');
-            } else {
+                myLoansWrapper.classList.add('hidden');
+                await fetchStudentProfiles(); // Panggil daftar siswa untuk admin
+            } else { // Siswa
                 adminControls.classList.add('hidden');
                 loanFormWrapper.classList.remove('hidden');
+                myLoansWrapper.classList.remove('hidden');
+                
+                borrowerNameInput.value = currentUser.name;
+                borrowerClassInput.value = currentUser.class;
                 borrowerNameInput.setAttribute('readonly', true);
                 borrowerNameInput.classList.add('bg-gray-100');
+                borrowerClassInput.setAttribute('readonly', true);
+                borrowerClassInput.classList.add('bg-gray-100');
             }
             
             appScreen.classList.remove('hidden');
+            reportScreen.classList.add('hidden');
             setTimeout(() => {
                 loginScreen.classList.add('hidden');
                 appScreen.classList.remove('opacity-0');
             }, 100);
-            renderAll();
+            await renderAll();
         }
 
         // === Fungsi Modal ===
-        function openModal() {
-            addItemModal.classList.remove('hidden');
+        function openModal(modal) {
+            const modalContent = modal.querySelector('div');
+            modal.classList.remove('hidden');
             setTimeout(() => {
-                addItemModal.classList.remove('opacity-0');
-                addItemModalContent.classList.remove('-translate-y-10', 'opacity-0');
-                addItemModalContent.classList.add('translate-y-0', 'opacity-100');
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('-translate-y-10', 'opacity-0');
+                modalContent.classList.add('translate-y-0', 'opacity-100');
             }, 10);
         }
 
-        function closeModal() {
-            addItemModalContent.classList.remove('translate-y-0', 'opacity-100');
-            addItemModalContent.classList.add('-translate-y-10', 'opacity-0');
-            setTimeout(() => addItemModal.classList.add('hidden'), 300);
-            addItemForm.reset();
+        function closeModal(modal) {
+            const modalContent = modal.querySelector('div');
+            modalContent.classList.remove('translate-y-0', 'opacity-100');
+            modalContent.classList.add('-translate-y-10', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+        
+        // === Fungsi Log Riwayat ===
+        async function logAction(item_id, user_id, action, details = '') {
+            // FIX: Jangan log jika user_id adalah 'admin' atau null/undefined
+            if (!supabaseClient || !user_id || user_id === 'admin') {
+                console.warn('Aksi admin tidak dicatat ke riwayat siswa:', action);
+                return;
+            };
+            try {
+                const { error } = await supabaseClient.from('loan_history').insert({
+                    item_id: item_id,
+                    user_id: user_id,
+                    action: action,
+                    details: details
+                });
+                if (error) throw error;
+            } catch (error) {
+                console.error('Gagal mencatat riwayat:', error);
+            }
         }
 
-        // === Fungsi CRUD Barang ===
-        function handleAddItem(e){
+        // === Fungsi CRUD & Manajemen Barang (Terhubung ke Supabase) ===
+        async function handleAddItem(e){
             e.preventDefault();
             const name = document.getElementById('newItemName').value.trim();
             const desc = document.getElementById('newItemDesc').value.trim();
             
             if(name && desc){
-                const newItem = {
-                    id: inventory.length > 0 ? Math.max(...inventory.map(i => i.id)) + 1 : 1,
-                    name: name,
-                    description: desc,
-                    status: 'Tersedia',
-                    borrower: null,
-                    loanDate: null,
-                    returnDate: null
-                };
-                inventory.push(newItem);
-                showNotification(`Barang "${name}" berhasil ditambahkan.`, true);
-                closeModal();
-                renderAll();
-            }
-        }
+                try {
+                    const { error } = await supabaseClient.from('inventory').insert([
+                        { name: name, description: desc, status: 'Tersedia', borrower: '', borrowerClass: '', damageReport: '', extensionRequested: false, borrower_id: null }
+                    ]);
 
-        function borrowItem(e) {
-            e.preventDefault();
-            const borrowerName = borrowerNameInput.value.trim();
-            const itemId = parseInt(itemSelect.value);
-            const loanDate = loanDateInput.value;
+                    if (error) throw error;
+                    
+                    showNotification(`Barang "${name}" berhasil ditambahkan.`, true);
+                    closeModal(addItemModal);
+                    addItemForm.reset();
+                    await renderAll();
 
-            if (!borrowerName || !itemId || !loanDate) {
-                showNotification('Harap isi semua kolom!', false);
-                return;
-            }
-            const item = inventory.find(i => i.id === itemId);
-            if (item && item.status === 'Tersedia') {
-                const loanDateObj = new Date(loanDate);
-                loanDateObj.setDate(loanDateObj.getDate() + 7); // Durasi pinjam 7 hari
-                
-                item.status = 'Dipinjam';
-                item.borrower = borrowerName;
-                item.loanDate = loanDate;
-                item.returnDate = loanDateObj.toISOString().split('T')[0];
-
-                showNotification(`"${item.name}" berhasil dipinjam.`, true);
-                if(currentUser.role === 'siswa') loanForm.reset();
-                loanDateInput.valueAsDate = new Date();
-                borrowerNameInput.value = currentUser.name;
-                renderAll();
-            } else {
-                showNotification('Barang tidak tersedia atau tidak ditemukan!', false);
+                } catch (error) {
+                     if (error instanceof TypeError && error.message.includes('Failed to fetch')) {
+                        showNotification('Gagal tambah barang: Tidak dapat terhubung ke database.', false);
+                    } else {
+                        showNotification(`Gagal tambah barang: ${error.message}`, false);
+                    }
+                    console.error("Error saat addItem:", error);
+                }
             }
         }
         
-        window.returnItem = function(itemId) {
-            const item = inventory.find(i => i.id === itemId);
-            if (item && item.status === 'Dipinjam') {
-                item.status = 'Tersedia';
-                item.borrower = null;
-                item.loanDate = null;
-                item.returnDate = null;
-                showNotification(`"${item.name}" telah dikembalikan.`, true);
-                renderAll();
-            } else {
-                showNotification('Barang ini tidak sedang dipinjam!', false);
+        window.openDamageReportModal = function(itemId) {
+            damagedItemIdInput.value = itemId;
+            openModal(damageReportModal);
+        }
+        
+        window.openDeleteModal = function(itemId, itemName) {
+            deleteConfirmItemId.value = itemId;
+            deleteItemName.textContent = itemName;
+            openModal(deleteConfirmModal);
+        }
+        
+        async function confirmDeleteItem(e) {
+            e.preventDefault();
+            const itemId = parseInt(deleteConfirmItemId.value);
+            
+            try {
+                const { error } = await supabaseClient
+                    .from('inventory')
+                    .update({ is_archived: true }) // Arsipkan, bukan hapus
+                    .eq('id', itemId);
+                    
+                if (error) throw error;
+                
+                // await logAction(itemId, currentUser.id, 'diarsipkan'); // Admin action, skip logging
+                showNotification('Barang telah diarsipkan.', true);
+                closeModal(deleteConfirmModal);
+                await renderAll();
+            } catch (error) {
+                showNotification('Gagal menghapus barang.', false);
+                console.error(error);
             }
         }
+        
+        async function handleDamageReport(e) {
+            e.preventDefault();
+            const itemId = parseInt(damagedItemIdInput.value);
+            const reportText = damageDescriptionInput.value.trim();
+            
+            const item = inventory.find(i => i.id === itemId);
+            if (item && reportText) {
+                try {
+                    const { error } = await supabaseClient.from('inventory').update({ 
+                        status: 'Rusak', 
+                        damageReport: reportText,
+                        borrower: `Dilaporkan oleh: ${item.borrower}`,
+                        borrower_id: item.borrower_id // Simpan ID pelapor
+                    }).eq('id', itemId);
+
+                    if (error) throw error;
+
+                    await logAction(itemId, currentUser.id, 'rusak', `Laporan siswa: ${reportText}`);
+                    showNotification(`Laporan kerusakan untuk "${item.name}" telah dikirim.`, true);
+                    closeModal(damageReportModal);
+                    damageReportForm.reset();
+                    await renderAll();
+                } catch (error) {
+                    showNotification('Gagal mengirim laporan kerusakan.', false);
+                    console.error(error);
+                }
+            }
+        }
+
+        async function borrowItem(e) {
+            e.preventDefault();
+            // Data diambil dari currentUser yang sudah login
+            const borrowerName = currentUser.name;
+            const borrowerClass = currentUser.class;
+            const borrowerId = currentUser.id;
+            
+            const itemId = parseInt(itemSelect.value);
+            const loanDate = loanDateInput.value;
+
+            if (!borrowerName || !borrowerClass || !borrowerId || !itemId || !loanDate) {
+                showNotification('Harap isi semua kolom!', false);
+                return;
+            }
+
+            const loanDateObj = new Date(loanDate);
+            loanDateObj.setDate(loanDateObj.getDate() + 7);
+            const returnDate = loanDateObj.toISOString().split('T')[0];
+
+            try {
+                const { error } = await supabaseClient.from('inventory').update({
+                    status: 'Dipinjam',
+                    borrower: borrowerName,
+                    borrowerClass: borrowerClass,
+                    borrower_id: borrowerId, // Ini Kuncinya!
+                    loanDate: loanDate,
+                    returnDate: returnDate,
+                    extensionRequested: false,
+                    damageReport: ''
+                }).eq('id', itemId);
+
+                if (error) throw error;
+                
+                await logAction(itemId, borrowerId, 'dipinjam', `Dipinjam s/d ${returnDate}`);
+                showNotification(`Barang berhasil dipinjam.`, true);
+                loanForm.reset();
+                loanDateInput.valueAsDate = new Date();
+                borrowerNameInput.value = currentUser.name;
+                borrowerClassInput.value = currentUser.class;
+                await renderAll();
+            } catch (error) {
+                showNotification('Gagal meminjam barang.', false);
+                console.error(error);
+            }
+        }
+        
+        window.returnItem = async function(itemId) {
+            const item = inventory.find(i => i.id === itemId);
+            if (!item) return;
+            
+            try {
+                const { error } = await supabaseClient.from('inventory').update({
+                    status: 'Tersedia',
+                    borrower: '',
+                    borrowerClass: '',
+                    borrower_id: null,
+                    loanDate: null,
+                    returnDate: null,
+                    extensionRequested: false
+                }).eq('id', itemId);
+
+                if (error) throw error;
+                
+                await logAction(itemId, item.borrower_id, 'dikembalikan', `Dikembalikan oleh: ${item.borrower}`);
+                showNotification(`Barang telah dikembalikan.`, true);
+                await renderAll();
+            } catch (error) {
+                showNotification('Gagal mengembalikan barang.', false);
+                console.error(error);
+            }
+        }
+        
+        window.reportDamageByAdmin = async function(itemId) {
+             try {
+                const { error } = await supabaseClient.from('inventory').update({
+                    status: 'Rusak',
+                    damageReport: 'Dilaporkan oleh Admin',
+                    borrower: '',
+                    borrowerClass: '',
+                    borrower_id: null,
+                    loanDate: null,
+                    returnDate: null,
+                    extensionRequested: false
+                }).eq('id', itemId);
+
+                if (error) throw error;
+                
+                // await logAction(itemId, currentUser.id, 'rusak', 'Dilaporkan oleh Admin'); // Admin action
+                showNotification(`Kerusakan telah dilaporkan.`, true);
+                await renderAll();
+             } catch (error) {
+                showNotification('Gagal melaporkan kerusakan.', false);
+                console.error(error);
+             }
+        }
+        
+        window.repairItem = async function(itemId) {
+            try {
+                const { error } = await supabaseClient.from('inventory').update({
+                    status: 'Tersedia',
+                    damageReport: '',
+                    borrower: '', // Bersihkan juga info pelapor
+                    borrower_id: null
+                }).eq('id', itemId);
+
+                if (error) throw error;
+                
+                // await logAction(itemId, currentUser.id, 'diperbaiki'); // Admin action
+                showNotification(`Barang telah diperbaiki.`, true);
+                await renderAll();
+            } catch (error) {
+                showNotification('Gagal memperbarui status barang.', false);
+                console.error(error);
+            }
+        }
+        
+        window.requestExtension = async function(itemId) {
+            try {
+                const { error } = await supabaseClient.from('inventory').update({ extensionRequested: true }).eq('id', itemId);
+                if (error) throw error;
+                
+                await logAction(itemId, currentUser.id, 'perpanjangan_diminta');
+                showNotification(`Permintaan perpanjangan telah diajukan.`, true);
+                await renderAll();
+            } catch (error) {
+                showNotification('Gagal mengajukan perpanjangan.', false);
+                console.error(error);
+            }
+        }
+        
+        window.approveExtension = async function(itemId) {
+            const item = inventory.find(i => i.id === itemId);
+            if (item) {
+                const currentReturnDate = new Date(item.returnDate);
+                currentReturnDate.setDate(currentReturnDate.getDate() + 7);
+                const newReturnDate = currentReturnDate.toISOString().split('T')[0];
+                
+                try {
+                    const { error } = await supabaseClient.from('inventory').update({
+                        returnDate: newReturnDate,
+                        extensionRequested: false
+                    }).eq('id', itemId);
+
+                    if(error) throw error;
+                    
+                    await logAction(itemId, item.borrower_id, 'perpanjangan_disetujui', `Tenggat baru: ${newReturnDate}`);
+                    showNotification(`Perpanjangan disetujui.`, true);
+                    await renderAll();
+                } catch (error) {
+                    showNotification('Gagal menyetujui perpanjangan.', false);
+                    console.error(error);
+                }
+            }
+        }
+        
+        // === Fungsi Laporan ===
+        function generateDamageReport() {
+            const damagedItems = inventory.filter(item => item.status === 'Rusak');
+            const today = new Date();
+            const formattedDate = today.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            reportDateEl.textContent = `Tanggal: ${formattedDate}`;
+            reportDateSignatureEl.textContent = today.toLocaleDateString('id-ID');
+
+            if (damagedItems.length === 0) {
+                reportContentEl.innerHTML = `<p class="text-center py-10 text-gray-600">Tidak ada barang yang dilaporkan rusak saat ini.</p>`;
+            } else {
+                let table = `
+                    <table class="w-full text-sm text-left text-gray-700 border-collapse border border-gray-400">
+                        <thead class="text-xs text-gray-800 uppercase bg-gray-200">
+                            <tr>
+                                <th class="px-4 py-2 border border-gray-400">No.</th>
+                                <th class="px-4 py-2 border border-gray-400">Nama Barang</th>
+                                <th class="px-4 py-2 border border-gray-400">Deskripsi</th>
+                                <th class="px-4 py-2 border border-gray-400">Catatan Kerusakan</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+                damagedItems.forEach((item, index) => {
+                    table += `
+                        <tr class="bg-white border-b">
+                            <td class="px-4 py-2 border border-gray-400">${index + 1}</td>
+                            <td class="px-4 py-2 border border-gray-400 font-medium">${item.name || 'Laptop Asus'}</td>
+                            <td class="px-4 py-2 border border-gray-400">${item.description}</td>
+                            <td class="px-4 py-2 border border-gray-400">${item.damageReport || '-'}</td>
+                        </tr>`;
+                });
+                table += `</tbody></table>`;
+                reportContentEl.innerHTML = table;
+            }
+
+            // Tampilkan layar laporan
+            appScreen.classList.add('hidden');
+            reportScreen.classList.remove('hidden');
+            setTimeout(() => reportScreen.classList.remove('opacity-0'), 10);
+        }
+        
+        // === Fungsi Riwayat Siswa (Admin) ===
+        async function showStudentHistory() {
+            const studentId = studentHistorySelect.value;
+            if (!studentId) {
+                showNotification('Silakan pilih siswa terlebih dahulu.', false);
+                return;
+            }
+            
+            const profile = studentProfiles.find(p => p.id === studentId);
+            historyModalTitle.textContent = `Riwayat untuk: ${profile.full_name}`;
+            historyModalContent.innerHTML = `<p class="text-center">Memuat riwayat...</p>`;
+            openModal(historyModal);
+            
+            try {
+                const { data, error } = await supabaseClient
+                    .from('loan_history')
+                    .select('*')
+                    .eq('user_id', studentId)
+                    .order('created_at', { ascending: false });
+                    
+                if (error) throw error;
+                
+                if (data.length === 0) {
+                    historyModalContent.innerHTML = `<p class="text-center text-gray-500">Siswa ini belum memiliki riwayat.</p>`;
+                    return;
+                }
+                
+                historyModalContent.innerHTML = '';
+                // Mengambil data barang sekali saja untuk efisiensi
+                // AMBIL JUGA BARANG YANG DIARSIPKAN
+                const { data: allItems, error: itemError } = await supabaseClient.from('inventory').select('id, name');
+                if (itemError) throw itemError;
+
+                data.forEach(log => {
+                    const item = allItems.find(i => i.id === log.item_id);
+                    const itemName = item ? (item.name || 'Laptop Asus') : `Barang (ID: ${log.item_id})`;
+                    const logDate = new Date(log.created_at).toLocaleString('id-ID');
+                    
+                    let actionText;
+                    let detailsText = log.details ? `<p class="text-xs text-gray-500 pl-4 border-l-2 border-gray-300 ml-2">${log.details}</p>` : '';
+                    
+                    switch(log.action) {
+                        case 'dipinjam': actionText = `<span class="font-semibold text-blue-600">Meminjam</span> ${itemName}`; break;
+                        case 'dikembalikan': actionText = `<span class="font-semibold text-green-600">Mengembalikan</span> ${itemName}`; break;
+                        case 'rusak': actionText = `<span class="font-semibold text-red-600">Melaporkan Kerusakan</span> pada ${itemName}`; break;
+                        case 'perpanjangan_diminta': actionText = `<span class="font-semibold text-yellow-600">Meminta Perpanjangan</span> untuk ${itemName}`; break;
+                        case 'perpanjangan_disetujui': actionText = `<span class="font-semibold text-purple-600">Perpanjangan Disetujui</span> untuk ${itemName}`; break;
+                        case 'diarsipkan': actionText = `<span class="font-semibold text-gray-600">Mengarsipkan</span> ${itemName}`; break;
+                        case 'diperbaiki': actionText = `<span class="font-semibold text-teal-600">Memperbaiki</span> ${itemName}`; break;
+                        default: actionText = log.action;
+                    }
+                    
+                    historyModalContent.innerHTML += `
+                        <div class="text-sm border-b pb-2">
+                            <p>${actionText}</p>
+                            <p class="text-xs text-gray-400">${logDate}</p>
+                            ${detailsText}
+                        </div>
+                    `;
+                });
+            } catch (error) {
+                historyModalContent.innerHTML = `<p class="text-red-500">Gagal memuat riwayat: ${error.message}</p>`;
+            }
+        }
+
 
         // === Fungsi Render Tampilan ===
         function showNotification(message, isSuccess = true) {
             notificationMessage.textContent = message;
             notificationIcon.className = isSuccess ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
-            notification.className = `fixed top-5 right-5 text-white py-3 px-5 rounded-lg shadow-lg opacity-0 transform -translate-y-10 flex items-center gap-3 ${isSuccess ? 'bg-green-500' : 'bg-red-500'}`;
+            notification.className = `fixed top-5 right-5 text-white py-3 px-5 rounded-lg shadow-lg opacity-0 transform -translate-y-10 flex items-center gap-3 z-50 ${isSuccess ? 'bg-green-500' : 'bg-red-500'}`;
             requestAnimationFrame(() => notification.classList.remove('opacity-0', '-translate-y-10'));
             setTimeout(() => notification.classList.add('opacity-0', '-translate-y-10'), 3000);
         }
         
+        function renderMyLoans() {
+            if (!currentUser) return; // Guard clause
+            myLoansList.innerHTML = '';
+            // Mencari barang yang dipinjam berdasarkan ID unik siswa
+            const myItems = inventory.filter(item => item.borrower_id === currentUser.id);
+
+            if(myItems.length === 0) {
+                myLoansList.innerHTML = `<p class="text-sm text-gray-500 text-center py-4">Anda belum meminjam barang.</p>`;
+                return;
+            }
+
+            myItems.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'p-4 bg-sky-50 rounded-lg border border-sky-200 shadow-sm';
+
+                let actionButtonsHTML = '<div class="flex gap-2 mt-3 pt-3 border-t border-sky-200">';
+                if (item.extensionRequested) {
+                    actionButtonsHTML += `
+                        <button class="w-1/2 text-xs font-semibold py-1.5 px-3 rounded-md bg-gray-300 text-gray-600 cursor-not-allowed flex items-center justify-center gap-2 btn-animated" disabled>
+                            <i class="fas fa-clock"></i> Menunggu
+                        </button>`;
+                } else {
+                    actionButtonsHTML += `
+                        <button onclick="requestExtension(${item.id})" class="w-1/2 text-xs font-semibold text-white py-1.5 px-3 rounded-md bg-indigo-500 hover:bg-indigo-600 flex items-center justify-center gap-2 btn-animated">
+                            <i class="fas fa-plus-circle"></i> Perpanjang
+                        </button>`;
+                }
+                actionButtonsHTML += `
+                     <button onclick="openDamageReportModal(${item.id})" class="w-1/2 text-xs font-semibold text-white py-1.5 px-3 rounded-md bg-red-500 hover:bg-red-600 flex items-center justify-center gap-2 btn-animated">
+                         <i class="fas fa-exclamation-triangle"></i> Laporkan
+                    </button>
+                `;
+                actionButtonsHTML += '</div>';
+
+                itemDiv.innerHTML = `
+                    <p class="font-semibold text-gray-800">${item.name || 'Laptop Asus'}</p>
+                    <p class="text-xs text-gray-600">${item.description}</p>
+                    <div class="text-xs mt-2 flex justify-between">
+                        <span class="font-medium text-gray-700">Dipinjam:</span>
+                        <span class="text-gray-600">${item.loanDate}</span>
+                    </div>
+                    <div class="text-xs mt-1 flex justify-between">
+                        <span class="font-medium text-gray-700">Kembali:</span>
+                        <span class="text-gray-600 font-bold">${item.returnDate}</span>
+                    </div>
+                    ${actionButtonsHTML}
+                `;
+                myLoansList.appendChild(itemDiv);
+            });
+        }
+        
         function renderTable() {
-            // Setel header tabel berdasarkan peran pengguna
+            if (!currentUser) return; // Guard clause
             tableHead.innerHTML = '';
             let headers = `
                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Barang</th>
                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
             `;
             if(currentUser.role === 'admin') {
-                headers += `<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tgl. Kembali</th>`;
+                headers += `<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tenggat Waktu</th>`;
             }
             headers += `<th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>`;
             tableHead.innerHTML = `<tr>${headers}</tr>`;
 
-            // Render isi tabel
             tableBody.innerHTML = '';
             if (inventory.length === 0) {
                 const colspan = currentUser.role === 'admin' ? 4 : 3;
@@ -422,23 +1153,35 @@
 
             inventory.forEach(item => {
                 const row = document.createElement('tr');
-                const statusClass = item.status === 'Tersedia' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800';
+                row.className = 'hover:bg-gray-50 transition-colors';
+                let statusClass, statusInfo;
+                switch(item.status) {
+                    case 'Tersedia':
+                        statusClass = 'bg-emerald-100 text-emerald-800';
+                        break;
+                    case 'Dipinjam':
+                         statusClass = 'bg-amber-100 text-amber-800';
+                         break;
+                    case 'Rusak':
+                        statusClass = 'bg-slate-200 text-slate-800';
+                        break;
+                }
                 
-                let statusInfo = `<span class="px-2.5 py-0.5 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">${item.status}</span>`;
+                statusInfo = `<span class="px-2.5 py-0.5 inline-flex items-center gap-2 text-xs leading-5 font-semibold rounded-full ${statusClass}">${item.status}</span>`;
+
+                if (item.status === 'Rusak' && item.damageReport && currentUser.role === 'admin') {
+                    statusInfo += `<i class="fas fa-info-circle text-gray-500 cursor-pointer" title="${item.damageReport}"></i>`;
+                }
+                
                 if(item.status === 'Dipinjam'){
-                    statusInfo += `<div class="text-xs text-gray-500 mt-1">oleh <strong>${item.borrower}</strong></div><div class="text-xs text-gray-500">(${item.loanDate})</div>`;
+                    statusInfo += `<div class="text-xs text-gray-500 mt-1">oleh <strong>${item.borrower}</strong> (${item.borrowerClass})</div><div class="text-xs text-gray-500">(${item.loanDate})</div>`;
                     
-                    // Tambahkan peringatan pengembalian hanya untuk admin
                     if (currentUser.role === 'admin' && item.returnDate) {
-                        const today = new Date();
-                        today.setHours(0, 0, 0, 0);
+                        const today = new Date(); today.setHours(0, 0, 0, 0);
                         const returnDate = new Date(item.returnDate);
                         const timeDiff = returnDate.getTime() - today.getTime();
                         const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
-                        
-                        let warningMessage = '';
-                        let warningClass = '';
-
+                        let warningMessage = '', warningClass = '';
                         if (dayDiff < 0) {
                             warningMessage = `Terlambat ${Math.abs(dayDiff)} hari`;
                             warningClass = 'bg-red-200 text-red-800';
@@ -446,49 +1189,60 @@
                              warningMessage = `Kembalikan dalam ${dayDiff} hari`;
                              warningClass = 'bg-yellow-200 text-yellow-800';
                         }
-
                         if(warningMessage){
                             statusInfo += `<div class="mt-1.5 px-2 py-0.5 inline-flex items-center gap-1.5 text-xs font-semibold rounded-full ${warningClass}"><i class="fas fa-exclamation-triangle"></i>${warningMessage}</div>`;
                         }
+                    }
+                     if (currentUser.role === 'admin' && item.extensionRequested) {
+                        statusInfo += `<div class="mt-1.5 px-2 py-0.5 inline-flex items-center gap-1.5 text-xs font-semibold rounded-full bg-blue-200 text-blue-800"><i class="fas fa-hourglass-half"></i>Perpanjangan Diminta</div>`;
                     }
                 }
                 
                 let rowContent = `
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="text-sm font-semibold text-gray-900">${item.name}</div>
+                        <div class="text-sm font-semibold text-gray-900">${item.name || 'Laptop Asus'}</div>
                         <div class="text-xs text-gray-500">${item.description}</div>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm">${statusInfo}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm"><div class="flex items-center gap-2">${statusInfo}</div></td>
                 `;
 
                 if (currentUser.role === 'admin') {
                     rowContent += `<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-600">${item.returnDate || '-'}</td>`;
                 }
                 
-                // --- PERUBAHAN DIMULAI DI SINI ---
                 let actionCellContent;
                 if(currentUser.role === 'admin') {
+                    actionCellContent = '<div class="flex flex-col items-center gap-1.5">';
                     if (item.status === 'Dipinjam') {
-                        actionCellContent = `<button onclick="returnItem(${item.id})" class="text-white font-bold py-1 px-3 rounded-md text-xs bg-blue-500 hover:bg-blue-600 transition-colors">Kembalikan</button>`;
-                    } else {
-                        actionCellContent = `
-                            <div class="flex items-center justify-center gap-1.5 text-emerald-600 font-semibold text-xs">
+                        if (item.extensionRequested) {
+                             actionCellContent += `<button onclick="approveExtension(${item.id})" class="text-white font-bold py-1 px-3 rounded-md text-xs bg-purple-500 hover:bg-purple-600 w-32 transition-colors btn-animated">Setujui Perpanjangan</button>`;
+                        }
+                        actionCellContent += `<button onclick="returnItem(${item.id})" class="text-white font-bold py-1 px-3 rounded-md text-xs bg-blue-500 hover:bg-blue-600 w-32 transition-colors btn-animated">Tandai Kembali</button>`;
+                    } else if (item.status === 'Tersedia') {
+                        actionCellContent += `<div class="flex items-center justify-center gap-1.5 text-emerald-600 font-semibold text-xs h-[22px] w-32">
                                 <i class="fas fa-check-circle"></i>
-                                <span>Sudah Kembali</span>
+                                <span>Tersedia</span>
                             </div>`;
                     }
+                    
+                    if(item.status === 'Rusak') {
+                        actionCellContent += `<button onclick="repairItem(${item.id})" class="text-white font-bold py-1 px-3 rounded-md text-xs bg-green-500 hover:bg-green-600 w-32 transition-colors flex items-center justify-center gap-1 btn-animated"><i class="fas fa-tools"></i>Perbaiki</button>`;
+                    } else {
+                         actionCellContent += `<button onclick="reportDamageByAdmin(${item.id})" class="text-white font-bold py-1 px-3 rounded-md text-xs bg-red-500 hover:bg-red-600 w-32 transition-colors flex items-center justify-center gap-1 btn-animated"><i class="fas fa-exclamation-triangle"></i>Laporkan Rusak</button>`;
+                    }
+                    
+                    // Tombol Hapus (Arsipkan) BARU
+                    // Kita escape tanda kutip pada nama barang untuk mencegah error JS
+                    const escapedItemName = item.name ? item.name.replace(/'/g, "\\'") : 'Barang ini';
+                    actionCellContent += `<button onclick="openDeleteModal(${item.id}, '${escapedItemName}')" class="text-red-500 hover:text-red-700 font-bold py-1 px-3 rounded-md text-xs w-32 transition-colors flex items-center justify-center gap-1 mt-1"><i class="fas fa-trash"></i>Hapus Barang</button>`;
+                    
+                    actionCellContent += '</div>';
+
                 } else {
-                    const buttonDisabled = item.status === 'Tersedia' ? 'disabled' : '';
-                    const buttonClass = item.status === 'Tersedia' ? 'bg-gray-300 cursor-not-allowed' : 'bg-blue-500 hover:bg-blue-600';
-                    actionCellContent = `<button onclick="returnItem(${item.id})" class="text-white font-bold py-1 px-3 rounded-md text-xs ${buttonClass}" ${buttonDisabled}>Kembalikan</button>`;
+                    actionCellContent = '<span class="text-xs text-gray-400 font-medium">Hanya Admin</span>';
                 }
 
-                rowContent += `
-                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-                        ${actionCellContent}
-                    </td>
-                `;
-                // --- PERUBAHAN BERAKHIR DI SINI ---
+                rowContent += `<td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">${actionCellContent}</td>`;
                 
                 row.innerHTML = rowContent;
                 tableBody.appendChild(row);
@@ -496,50 +1250,136 @@
         }
         
         function populateItemSelect() {
+            if (!currentUser) return; // Guard clause
             itemSelect.innerHTML = '<option value="" disabled selected>Pilih barang yang tersedia...</option>';
             const availableItems = inventory.filter(item => item.status === 'Tersedia');
             if (availableItems.length === 0) {
-                 itemSelect.innerHTML = '<option value="" disabled>Semua barang sedang dipinjam</option>';
+                 itemSelect.innerHTML = '<option value="" disabled>Semua barang sedang dipinjam atau rusak</option>';
             } else {
                  availableItems.forEach(item => {
-                    itemSelect.innerHTML += `<option value="${item.id}">${item.name}</option>`;
+                    itemSelect.innerHTML += `<option value="${item.id}">${item.name || 'Laptop Asus'}</option>`;
                 });
             }
         }
         
-        function renderAll() {
+        async function renderAll() {
+            await fetchInventory(); // Selalu ambil data terbaru dari database
+            if (currentUser && currentUser.role === 'siswa') {
+                renderMyLoans();
+            }
             renderTable();
             populateItemSelect();
         }
         
         // === Event Listeners ===
+        studentSignUpForm.addEventListener('submit', handleStudentSignUp);
         studentLoginForm.addEventListener('submit', handleStudentLogin);
         adminLoginForm.addEventListener('submit', handleAdminLogin);
         logoutButton.addEventListener('click', handleLogout);
         loanForm.addEventListener('submit', borrowItem);
+        damageReportForm.addEventListener('submit', handleDamageReport);
+        deleteConfirmForm.addEventListener('submit', confirmDeleteItem); // Listener BARU
 
-        showAdminLoginBtn.addEventListener('click', () => {
-            studentLoginDiv.classList.add('hidden');
-            adminLoginDiv.classList.remove('hidden');
+        showAddItemModalBtn.addEventListener('click', () => openModal(addItemModal));
+        showHistoryBtn.addEventListener('click', showStudentHistory);
+        
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.querySelector('.close-modal-btn').addEventListener('click', () => closeModal(modal));
+            modal.querySelector('.cancel-btn').addEventListener('click', () => closeModal(modal));
         });
-
-        showStudentLoginBtn.addEventListener('click', () => {
-            adminLoginDiv.classList.add('hidden');
-            studentLoginDiv.classList.remove('hidden');
-        });
-
-        showAddItemModalBtn.addEventListener('click', openModal);
-        closeModalBtn.addEventListener('click', closeModal);
-        cancelAddItemBtn.addEventListener('click', closeModal);
+        
         addItemForm.addEventListener('submit', handleAddItem);
+
+        generateReportBtn.addEventListener('click', generateDamageReport);
+        printReportBtn.addEventListener('click', () => window.print());
+        backToDashboardBtn.addEventListener('click', () => {
+            reportScreen.classList.add('hidden');
+            appScreen.classList.remove('hidden');
+        });
+
 
         // Inisialisasi aplikasi
         document.addEventListener('DOMContentLoaded', () => {
             loanDateInput.valueAsDate = new Date();
+             if (SUPABASE_URL === 'URL_SUPABASE_ANDA' || SUPABASE_ANON_KEY === 'KUNCI_ANON_SUPABASE_ANDA' || !SUPABASE_URL || !SUPABASE_ANON_KEY) {
+                document.body.innerHTML = `<div class="min-h-screen flex items-center justify-center bg-red-50 text-red-700 p-4">
+                    <div class="text-center">
+                        <h1 class="text-2xl font-bold">Kesalahan Konfigurasi</h1>
+                        <p class="mt-2">URL Supabase atau Kunci Anon belum diatur. Silakan ikuti panduan di file <strong>panduan_supabase_SQL_LENGKAP.md</strong> untuk mengatur koneksi database.</p>
+                    </div>
+                </div>`;
+            } else {
+                 supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                 
+                 // Listener Utama untuk Autentikasi
+                 supabaseClient.auth.onAuthStateChange(async (event, session) => {
+                    if (event === 'SIGNED_IN' && session?.user) {
+                        // Ambil profil siswa dari tabel 'profiles'
+                        let { data: profile, error } = await supabaseClient
+                            .from('profiles')
+                            .select('full_name, class')
+                            .eq('id', session.user.id)
+                            .single();
+                        
+                        if (error) {
+                            if (error.code === 'PGRST116') {
+                                // Gagal pertama. Coba lagi setelah 2 detik, mungkin ini race condition saat sign-up
+                                await new Promise(resolve => setTimeout(resolve, 2000));
+                                
+                                let { data: profileRetry, error: errorRetry } = await supabaseClient
+                                    .from('profiles')
+                                    .select('full_name, class')
+                                    .eq('id', session.user.id)
+                                    .single();
+                                
+                                if (errorRetry) {
+                                    // Benar-benar tidak ada profil. Ini adalah data rusak.
+                                    showNotification('Login Gagal: Profil siswa tidak ditemukan. Akun Anda mungkin rusak. Hubungi admin.', false);
+                                    console.error('Kesalahan Kritis: Profil tidak ditemukan untuk user ID:', session.user.id, errorRetry);
+                                    await supabaseClient.auth.signOut();
+                                } else if (profileRetry) {
+                                    // Berhasil di percobaan kedua.
+                                    currentUser = {
+                                        id: session.user.id,
+                                        email: session.user.email,
+                                        name: profileRetry.full_name,
+                                        class: profileRetry.class,
+                                        role: 'siswa'
+                                    };
+                                    showNotification('Login berhasil!', true); // NOTIFIKASI PINDAH KE SINI
+                                    showApp();
+                                }
+
+                            } else {
+                                // Galat lain
+                                showNotification('Gagal mengambil data profil.', false);
+                                console.error(error);
+                            }
+                        } else if (profile) {
+                            // Berhasil di percobaan pertama
+                            currentUser = {
+                                id: session.user.id,
+                                email: session.user.email,
+                                name: profile.full_name,
+                                class: profile.class,
+                                role: 'siswa'
+                            };
+                            showNotification('Login berhasil!', true); // NOTIFIKASI PINDAH KE SINI
+                            showApp();
+                        }
+                    } else if (event === 'SIGNED_OUT') {
+                        // Jangan logout jika admin yang login (bukan sesi supabase)
+                        if (currentUser && currentUser.role !== 'admin') {
+                            handleLogout();
+                        }
+                    }
+                });
+            }
         });
     </script>
 </body>
 </html>
+
 
 
 
